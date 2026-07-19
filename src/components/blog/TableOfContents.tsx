@@ -32,11 +32,6 @@ export default function TableOfContents({ sections }: TableOfContentsProps) {
 
     elements.forEach((el) => observer.observe(el));
 
-    // Set initial active section
-    if (elements.length > 0 && !activeId) {
-      setActiveId(elements[0].id);
-    }
-
     return () => {
       elements.forEach((el) => observer.unobserve(el));
     };

@@ -1,4 +1,5 @@
 import { getWhatsAppUrl } from '@/lib/whatsapp';
+import Link from 'next/link';
 
 export default function BlogCTA() {
   return (
@@ -31,7 +32,7 @@ export default function BlogCTA() {
         <div className="flex flex-col sm:flex-row gap-3">
           {/* Primary: WhatsApp CTA */}
           <a
-            href={getWhatsAppUrl('Test Gratuit 24h', '0')}
+            href={getWhatsAppUrl('Test Gratuit 24h', '0', lang)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2.5 px-6 py-3 bg-vert text-white font-semibold rounded-xl transition-all duration-200 hover:bg-vert-hover hover:shadow-lg hover:shadow-vert/20 active:scale-[0.98]"
@@ -51,8 +52,8 @@ export default function BlogCTA() {
           </a>
 
           {/* Secondary: Offers link */}
-          <a
-            href="/abonnement-iptv-pas-cher"
+          <Link
+            href="/#offres"
             className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-white/15 text-foreground font-semibold rounded-xl transition-all duration-200 hover:border-vert/40 hover:bg-white/5 active:scale-[0.98]"
           >
             Voir nos offres
@@ -71,7 +72,7 @@ export default function BlogCTA() {
               <path d="M5 12h14" />
               <path d="m12 5 7 7-7 7" />
             </svg>
-          </a>
+          </Link>
         </div>
       </div>
     </aside>

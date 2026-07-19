@@ -1,124 +1,197 @@
 import Link from 'next/link';
-import { offers } from '@/lib/offers';
-import { getWhatsAppContactUrl } from '@/lib/whatsapp';
 import PaymentMethods from './PaymentMethods';
+import { getArticles } from '@/lib/ressources';
 
-export default function Footer() {
+export default function Footer({ lang = 'fr', dict }: { lang?: string, dict?: any }) {
+  const articles = getArticles(lang);
+  const getSlug = (origSlug: string) => articles.find(a => a.originalSlug === origSlug)?.slug || origSlug;
+
+  const loc = {
+    fr: {
+      navTitle: "Navigation",
+      home: "Accueil",
+      offers: "Nos Offres",
+      catalog: "Catalogue (Chaînes & VOD)",
+      install: "Guide d'installation",
+      resTitle: "Ressources & Blog",
+      allArticles: "Tous les articles",
+      guideApps: "Guide des applications",
+      isLegal: "L'IPTV est-il légal ?",
+      howTo: "Comment activer l'IPTV",
+      supportTitle: "Aide & Support",
+      techSupport: "Support technique",
+      contact: "Contact",
+      faq: "Questions Fréquentes (FAQ)",
+      citiesTitle: "Villes & Régions",
+      cities: [
+        { name: "Télévision IP", href: "/television-ip" },
+        { name: "IPTV Genève", href: "/iptv-geneve" },
+        { name: "IPTV Lausanne / Vaud", href: "/iptv-lausanne" },
+        { name: "IPTV Zürich", href: "/iptv-zurich" },
+        { name: "IPTV Basel", href: "/iptv-basel" },
+        { name: "IPTV Bern", href: "/iptv-bern" },
+        { name: "IPTV Ticino", href: "/iptv-ticino" }
+      ],
+      rights: "© 2026 IPTV Suisse. Tous droits réservés.",
+      cgv: "Conditions générales",
+      privacy: "Protection des données",
+      impressum: "Impressum"
+    },
+    de: {
+      navTitle: "Navigation",
+      home: "Startseite",
+      offers: "Angebote",
+      catalog: "Katalog (Sender & VOD)",
+      install: "Installationsanleitung",
+      resTitle: "Ressourcen & Blog",
+      allArticles: "Alle Artikel",
+      guideApps: "App-Anleitung",
+      isLegal: "Ist IPTV legal?",
+      howTo: "Wie aktiviere ich IPTV",
+      supportTitle: "Hilfe & Support",
+      techSupport: "Technischer Support",
+      contact: "Kontakt",
+      faq: "Häufig gestellte Fragen (FAQ)",
+      citiesTitle: "Städte & Regionen",
+      cities: [
+        { name: "IPTV Schweiz", href: "/television-ip" },
+        { name: "IPTV Genf", href: "/iptv-geneve" },
+        { name: "IPTV Lausanne / Waadt", href: "/iptv-lausanne" },
+        { name: "IPTV Zürich", href: "/iptv-zurich" },
+        { name: "IPTV Basel", href: "/iptv-basel" },
+        { name: "IPTV Bern", href: "/iptv-bern" },
+        { name: "IPTV Tessin", href: "/iptv-ticino" }
+      ],
+      rights: "© 2026 IPTV Schweiz. Alle Rechte vorbehalten.",
+      cgv: "Allgemeine Geschäftsbedingungen",
+      privacy: "Datenschutz",
+      impressum: "Impressum"
+    },
+    it: {
+      navTitle: "Navigazione",
+      home: "Home",
+      offers: "Le Nostre Offerte",
+      catalog: "Catalogo (Canali e VOD)",
+      install: "Guida all'installazione",
+      resTitle: "Risorse e Blog",
+      allArticles: "Tutti gli articoli",
+      guideApps: "Guida alle app",
+      isLegal: "L'IPTV è legale?",
+      howTo: "Come attivare l'IPTV",
+      supportTitle: "Aiuto e Supporto",
+      techSupport: "Supporto tecnico",
+      contact: "Contatti",
+      faq: "Domande Frequenti (FAQ)",
+      citiesTitle: "Città e Regioni",
+      cities: [
+        { name: "IPTV Svizzera", href: "/television-ip" },
+        { name: "IPTV Ginevra", href: "/iptv-geneve" },
+        { name: "IPTV Losanna / Vaud", href: "/iptv-lausanne" },
+        { name: "IPTV Zurigo", href: "/iptv-zurich" },
+        { name: "IPTV Basilea", href: "/iptv-basel" },
+        { name: "IPTV Berna", href: "/iptv-bern" },
+        { name: "IPTV Ticino", href: "/iptv-ticino" }
+      ],
+      rights: "© 2026 IPTV Svizzera. Tutti i diritti riservati.",
+      cgv: "Condizioni generali",
+      privacy: "Protezione dei dati",
+      impressum: "Impressum"
+    },
+    en: {
+      navTitle: "Navigation",
+      home: "Home",
+      offers: "Our Offers",
+      catalog: "Catalog (Channels & VOD)",
+      install: "Installation Guide",
+      resTitle: "Resources & Blog",
+      allArticles: "All articles",
+      guideApps: "Apps guide",
+      isLegal: "Is IPTV legal?",
+      howTo: "How to activate IPTV",
+      supportTitle: "Help & Support",
+      techSupport: "Technical support",
+      contact: "Contact",
+      faq: "Frequently Asked Questions (FAQ)",
+      citiesTitle: "Cities & Regions",
+      cities: [
+        { name: "IPTV Switzerland", href: "/television-ip" },
+        { name: "IPTV Geneva", href: "/iptv-geneve" },
+        { name: "IPTV Lausanne / Vaud", href: "/iptv-lausanne" },
+        { name: "IPTV Zurich", href: "/iptv-zurich" },
+        { name: "IPTV Basel", href: "/iptv-basel" },
+        { name: "IPTV Bern", href: "/iptv-bern" },
+        { name: "IPTV Ticino", href: "/iptv-ticino" }
+      ],
+      rights: "© 2026 IPTV Switzerland. All rights reserved.",
+      cgv: "Terms and conditions",
+      privacy: "Data protection",
+      impressum: "Impressum"
+    }
+  };
+  const t = loc[lang as keyof typeof loc] || loc.fr;
+
   return (
-    <footer className="border-t border-border bg-surface">
+    <footer className="w-full bg-white text-gray-800">
+      {/* Payment Methods Section inside Footer */}
+      <PaymentMethods lang={lang} />
+
+      {/* Main Footer Links */}
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          {/* Brand */}
+        <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
           <div>
-            <Link href="/" className="flex items-center gap-2" aria-label="IPTV Sénégal">
-              <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                <rect width="32" height="32" rx="8" fill="#00853F" />
-                <path d="M8 10h16v2H8zM8 15h16v2H8zM8 20h12v2H8z" fill="white" />
-              </svg>
-              <span className="text-base font-bold">
-                IPTV<span className="text-vert"> Sénégal</span>
-              </span>
-            </Link>
-            <p className="mt-3 text-sm leading-relaxed text-muted">
-              Le meilleur service IPTV au Sénégal. +22 000 chaînes TV, sport en direct, films et séries en HD/4K.
-            </p>
+            <h3 className="mb-4 text-sm font-bold text-gray-900">{t.navTitle}</h3>
+            <ul className="space-y-1">
+              <li><Link href={`/${lang}`} className="text-sm text-gray-600 hover:text-[var(--color-primary)]">{t.home}</Link></li>
+              <li><Link href={`/${lang}/#offres`} className="text-sm text-gray-600 hover:text-[var(--color-primary)]">{t.offers}</Link></li>
+              <li><Link href={`/${lang}/#catalogue`} className="text-sm text-gray-600 hover:text-[var(--color-primary)]">{t.catalog}</Link></li>
+              <li><Link href={`/${lang}/#installation`} className="text-sm text-gray-600 hover:text-[var(--color-primary)]">{t.install}</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="mb-4 text-sm font-bold text-gray-900">{t.resTitle}</h3>
+            <ul className="space-y-1">
+              <li><Link href={`/${lang}/ressources`} className="text-sm text-gray-600 hover:text-[var(--color-primary)]">{t.allArticles}</Link></li>
+              <li><Link href={`/${lang}/ressources/${getSlug('guide-ultime-players-apps-iptv')}`} className="text-sm text-gray-600 hover:text-[var(--color-primary)]">{t.guideApps}</Link></li>
+              <li><Link href={`/${lang}/ressources/${getSlug('est-ce-que-l-iptv-est-legal')}`} className="text-sm text-gray-600 hover:text-[var(--color-primary)]">{t.isLegal}</Link></li>
+              <li><Link href={`/${lang}/ressources/${getSlug('comment-activer-iptv')}`} className="text-sm text-gray-600 hover:text-[var(--color-primary)]">{t.howTo}</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="mb-4 text-sm font-bold text-gray-900">{t.supportTitle}</h3>
+            <ul className="space-y-1">
+              <li><Link href={`/${lang}/#support`} className="text-sm text-gray-600 hover:text-[var(--color-primary)]">{t.techSupport}</Link></li>
+              <li><Link href={`/${lang}/contact`} className="text-sm text-gray-600 hover:text-[var(--color-primary)]">{t.contact}</Link></li>
+              <li><Link href={`/${lang}/#faq`} className="text-sm text-gray-600 hover:text-[var(--color-primary)]">{t.faq}</Link></li>
+            </ul>
           </div>
 
-          {/* Offres */}
           <div>
-            <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-muted">
-              Nos Offres
-            </h3>
-            <ul className="space-y-2">
-              {offers.map((offer) => (
-                <li key={offer.id}>
-                  <Link
-                    href={`/${offer.slug}`}
-                    className="text-sm text-muted transition-colors hover:text-foreground"
-                  >
-                    {offer.name} — {offer.priceLabel}
-                  </Link>
-                </li>
+            <h3 className="mb-4 text-sm font-bold text-gray-900">{t.citiesTitle}</h3>
+            <ul className="space-y-1">
+              {t.cities.map((city, idx) => (
+                <li key={idx}><Link href={`/${lang}${city.href}`} className="text-sm text-gray-600 hover:text-[var(--color-primary)]">{city.name}</Link></li>
               ))}
             </ul>
           </div>
-
-          {/* Pages */}
-          <div>
-            <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-muted">
-              Informations
-            </h3>
-            <ul className="space-y-2">
-              <li>
-                <Link href="/blog" className="text-sm text-muted transition-colors hover:text-foreground">
-                  Blog — Guides &amp; Tutos
-                </Link>
-              </li>
-              <li>
-                <Link href="/iptv-smarters-pro" className="text-sm text-muted transition-colors hover:text-foreground">
-                  Guide IPTV Smarters Pro
-                </Link>
-              </li>
-              <li>
-                <Link href="/abonnement-iptv-pas-cher" className="text-sm text-muted transition-colors hover:text-foreground">
-                  IPTV Pas Cher
-                </Link>
-              </li>
-              <li>
-                <Link href="/iptv-dakar" className="text-sm text-muted transition-colors hover:text-foreground">
-                  IPTV Dakar
-                </Link>
-              </li>
-              <li>
-                <Link href="/iptv-thies" className="text-sm text-muted transition-colors hover:text-foreground">
-                  IPTV Thiès
-                </Link>
-              </li>
-              <li>
-                <Link href="/iptv-saint-louis" className="text-sm text-muted transition-colors hover:text-foreground">
-                  IPTV Saint-Louis
-                </Link>
-              </li>
-              <li>
-                <Link href="/iptv-ziguinchor" className="text-sm text-muted transition-colors hover:text-foreground">
-                  IPTV Ziguinchor
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Contact + Payment */}
-          <div>
-            <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-muted">
-              Contact & Paiement
-            </h3>
-            <a
-              href={getWhatsAppContactUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mb-4 inline-flex items-center gap-2 rounded-lg bg-vert px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-vert-hover"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
-                <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.317 0-4.47-.75-6.216-2.023l-.354-.27-3.281 1.1 1.1-3.281-.27-.354A9.935 9.935 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z" />
-              </svg>
-              WhatsApp
-            </a>
-            <div className="mt-4">
-              <PaymentMethods compact />
-            </div>
-
-          </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="mt-10 border-t border-border pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted">
-          <p>© {new Date().getFullYear()} IPTV Sénégal. Tous droits réservés.</p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link href="/conditions-utilisation" className="transition-colors hover:text-foreground">Conditions d'utilisation</Link>
-            <Link href="/politique-de-confidentialite" className="transition-colors hover:text-foreground">Confidentialité</Link>
-            <Link href="/droits-dauteur" className="transition-colors hover:text-foreground">Droits d'auteur (DMCA)</Link>
+        <div className="mt-12 flex flex-col items-center justify-between gap-6 border-t border-gray-200 pt-8 lg:flex-row">
+          <div className="flex flex-col items-center gap-4 md:flex-row md:gap-8">
+            <span className="text-sm text-gray-500">{t.rights}</span>
           </div>
+          <div className="flex items-center gap-6">
+            <Link href="/fr" className={`text-sm ${lang === 'fr' ? 'font-medium text-gray-600 cursor-default' : 'text-gray-400 hover:text-gray-600 transition-colors'}`}>FR</Link>
+            <Link href="/de" className={`text-sm ${lang === 'de' ? 'font-medium text-gray-600 cursor-default' : 'text-gray-400 hover:text-gray-600 transition-colors'}`}>DE</Link>
+            <Link href="/it" className={`text-sm ${lang === 'it' ? 'font-medium text-gray-600 cursor-default' : 'text-gray-400 hover:text-gray-600 transition-colors'}`}>IT</Link>
+            <Link href="/en" className={`text-sm ${lang === 'en' ? 'font-medium text-gray-600 cursor-default' : 'text-gray-400 hover:text-gray-600 transition-colors'}`}>EN</Link>
+          </div>
+        </div>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-sm text-gray-500">
+          <Link href={`/${lang}/cgv`} className="hover:text-[var(--color-primary)] transition-colors">{t.cgv}</Link>
+          <span className="hidden md:inline text-gray-300">•</span>
+          <Link href={`/${lang}/privacy`} className="hover:text-[var(--color-primary)] transition-colors">{t.privacy}</Link>
+          <span className="hidden md:inline text-gray-300">•</span>
+          <Link href={`/${lang}/impressum`} className="hover:text-[var(--color-primary)] transition-colors">{t.impressum}</Link>
         </div>
       </div>
     </footer>

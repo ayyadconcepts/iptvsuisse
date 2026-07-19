@@ -77,7 +77,7 @@ export default function OfferCard({ offer }: { offer: Offer }) {
       {/* CTAs */}
       <div className="mt-auto flex flex-col gap-3">
         <a
-          href={getWhatsAppUrl(offer.name, offer.priceLabel)}
+          href={getWhatsAppUrl(offer.name, offer.priceLabel, lang)}
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center justify-center gap-2 rounded-xl bg-vert px-4 py-3.5 text-sm font-bold text-white transition-all hover:bg-vert-light shadow-lg shadow-vert/20"

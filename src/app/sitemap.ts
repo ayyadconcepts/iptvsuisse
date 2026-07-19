@@ -1,76 +1,98 @@
 import type { MetadataRoute } from 'next';
-import { offers } from '@/lib/offers';
-import { cities } from '@/lib/cities';
-import { articles } from '@/lib/blog';
+import { landingPages } from '@/lib/landing-pages-config';
+import { getArticles } from '@/lib/ressources';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://terangaiptv.com';
+  const baseUrl = 'https://getiptv.ch';
+  const locales = ['fr', 'de', 'it', 'en'];
 
-  const staticPages: MetadataRoute.Sitemap = [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/blog`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/iptv-smarters-pro`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/abonnement-iptv-pas-cher`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/conditions-utilisation`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/politique-de-confidentialite`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/droits-dauteur`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-  ];
+  const sitemapEntries: MetadataRoute.Sitemap = [];
 
-  const offerPages: MetadataRoute.Sitemap = offers.map((offer) => ({
-    url: `${baseUrl}/${offer.slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority: 0.9,
-  }));
+  // Helper function to generate hreflang alternates
+  const getAlternates = (path: string) => {
+    const alternates: Record<string, string> = {};
+    locales.forEach((l) => {
+      alternates[l] = `${baseUrl}/${l}${path}`;
+    });
+    return { languages: alternates };
+  };
 
-  const cityPages: MetadataRoute.Sitemap = cities.map((city) => ({
-    url: `${baseUrl}/${city.slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'monthly' as const,
-    priority: 0.7,
-  }));
+  locales.forEach((lang) => {
+    // Static Pages
+    sitemapEntries.push(
+      {
+        url: `${baseUrl}/${lang}`,
+        lastModified: new Date(),
+        changeFrequency: 'weekly',
+        priority: 1,
+        alternates: getAlternates(''),
+      },
+      {
+        url: `${baseUrl}/${lang}/ressources`,
+        lastModified: new Date(),
+        changeFrequency: 'weekly',
+        priority: 0.8,
+        alternates: getAlternates('/ressources'),
+      },
+      {
+        url: `${baseUrl}/${lang}/cgv`,
+        lastModified: new Date(),
+        changeFrequency: 'monthly',
+        priority: 0.5,
+        alternates: getAlternates('/cgv'),
+      },
+      {
+        url: `${baseUrl}/${lang}/privacy`,
+        lastModified: new Date(),
+        changeFrequency: 'monthly',
+        priority: 0.5,
+        alternates: getAlternates('/privacy'),
+      },
+      {
+        url: `${baseUrl}/${lang}/impressum`,
+        lastModified: new Date(),
+        changeFrequency: 'monthly',
+        priority: 0.5,
+        alternates: getAlternates('/impressum'),
+      }
+    );
 
-  const blogPages: MetadataRoute.Sitemap = articles.map((article) => ({
-    url: `${baseUrl}/blog/${article.slug}`,
-    lastModified: new Date(article.date),
-    changeFrequency: 'monthly' as const,
-    priority: 0.7,
-  }));
+    // Landing Pages
+    landingPages.forEach((page) => {
+      sitemapEntries.push({
+        url: `${baseUrl}/${lang}/${page.slug}`,
+        lastModified: new Date(),
+        changeFrequency: 'weekly',
+        priority: 0.9,
+        alternates: getAlternates(`/${page.slug}`),
+      });
+    });
 
-  return [...staticPages, ...offerPages, ...cityPages, ...blogPages];
+    // Articles
+    const articles = getArticles(lang);
+    articles.forEach((article) => {
+      
+      const getArticleAlternates = () => {
+        const alternates: Record<string, string> = {};
+        locales.forEach((l) => {
+          const lArticles = getArticles(l);
+          const translatedArticle = lArticles.find(a => a.originalSlug === article.originalSlug);
+          if (translatedArticle) {
+            alternates[l] = `${baseUrl}/${l}/ressources/${translatedArticle.slug}`;
+          }
+        });
+        return { languages: alternates };
+      };
+
+      sitemapEntries.push({
+        url: `${baseUrl}/${lang}/ressources/${article.slug}`,
+        lastModified: new Date(article.date),
+        changeFrequency: 'monthly',
+        priority: 0.7,
+        alternates: getArticleAlternates(),
+      });
+    });
+  });
+
+  return sitemapEntries;
 }

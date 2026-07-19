@@ -23,7 +23,7 @@ export default function WhatsAppCTA({
 
   return (
     <a
-      href={getWhatsAppUrl(offerName, price)}
+      href={getWhatsAppUrl(offerName, price, lang)}
       target="_blank"
       rel="noopener noreferrer"
       className={`inline-flex items-center justify-center gap-2 rounded-xl bg-vert font-semibold text-white transition-colors hover:bg-vert-hover ${sizeClasses[size]} ${className}`}

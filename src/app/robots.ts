@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://terangaiptv.com/sitemap.xml',
+    sitemap: 'https://getiptv.ch/sitemap.xml',
   };
 }

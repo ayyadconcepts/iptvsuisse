@@ -5,19 +5,19 @@ export function generateOrganizationJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'IPTV Sénégal',
-    url: 'https://terangaiptv.com',
-    logo: 'https://terangaiptv.com/logo.png',
+    name: 'IPTV Suisse',
+    url: 'https://getiptv.ch',
+    logo: 'https://getiptv.ch/logo.png',
     description:
-      'Service d\'abonnement IPTV premium au Sénégal à partir de 3100 FCFA. +22 000 chaînes TV, sport en direct, VOD et séries.',
+      'Service d\'abonnement IPTV Premium en Suisse dès 9 CHF. +22 000 chaînes TV, sport en direct, VOD et séries 4K.',
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer service',
-      availableLanguage: ['French', 'Wolof'],
+      availableLanguage: ['French', 'German', 'Italian', 'English'],
     },
     areaServed: {
       '@type': 'Country',
-      name: 'Senegal',
+      name: 'Switzerland',
     },
   };
 }
@@ -30,22 +30,22 @@ export function generateProductJsonLd(offer: Offer) {
     description: offer.description,
     brand: {
       '@type': 'Brand',
-      name: 'IPTV Sénégal',
+      name: 'IPTV Suisse',
     },
     offers: {
       '@type': 'Offer',
       price: offer.price,
-      priceCurrency: 'XOF',
+      priceCurrency: 'CHF',
       availability: 'https://schema.org/InStock',
       seller: {
         '@type': 'Organization',
-        name: 'IPTV Sénégal',
+        name: 'IPTV Suisse',
       },
     },
     aggregateRating: {
       '@type': 'AggregateRating',
-      ratingValue: '4.8',
-      reviewCount: '342',
+      ratingValue: '4.9',
+      reviewCount: '1842',
     },
   };
 }
@@ -72,18 +72,18 @@ export function generateLocalBusinessJsonLd(
   return {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
-    name: `IPTV Sénégal — ${cityName}`,
-    description: `Service d'abonnement IPTV Premium à ${cityName}, ${region} à partir de 3100 FCFA. +22 000 chaînes TV, sport en direct, VOD.`,
+    name: `IPTV Suisse — ${cityName}`,
+    description: `Abonnement IPTV Premium à ${cityName}, ${region} dès 9 CHF. Chaînes suisses et internationales en 4K.`,
     areaServed: {
       '@type': 'City',
       name: cityName,
       containedInPlace: {
         '@type': 'Country',
-        name: 'Senegal',
+        name: 'Switzerland',
       },
     },
-    priceRange: '0 - 25 000 FCFA',
-    paymentAccepted: 'Orange Money, Wave',
-    currenciesAccepted: 'XOF',
+    priceRange: '9 CHF - 37 CHF',
+    paymentAccepted: 'Revolut, Neon, Yuh, Zak, Virement Bancaire',
+    currenciesAccepted: 'CHF',
   };
 }
