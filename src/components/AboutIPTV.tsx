@@ -18,7 +18,7 @@ const dict: Record<string, any> = {
       { feature: "Installation", us: "100% Application", classic: "Box TV & Technicien", others: "Souvent complexe", usIcon: true, classicIcon: 'bad', othersIcon: 'bad' },
       { feature: "Support Client", us: "7j/7 WhatsApp", classic: "Lent (Téléphone)", others: "Inexistant", usIcon: true, classicIcon: 'neutral', othersIcon: 'bad' },
       { feature: "Flexibilité de paiement", us: "Revolut, Neon, Yuh, Zak, Virement (Sans engagement)", classic: "Prélèvement auto (Engagement 12-24 mois)", others: "Cryptos ou moyens non sécurisés", usIcon: true, classicIcon: 'bad', othersIcon: 'bad' },
-      { feature: "Prix annuel moyen", us: "Dès 37 CHF", classic: "~420 CHF", others: "Peu fiable", usIcon: true, classicIcon: 'bad', othersIcon: 'bad' }
+      { feature: "Prix annuel moyen", us: "Dès 88 CHF", classic: "~420 CHF", others: "Peu fiable", usIcon: true, classicIcon: 'bad', othersIcon: 'bad' }
     ]
   },
   en: {
@@ -38,7 +38,7 @@ const dict: Record<string, any> = {
       { feature: "Installation", us: "100% Application", classic: "TV Box & Technician", others: "Often complex", usIcon: true, classicIcon: 'bad', othersIcon: 'bad' },
       { feature: "Customer Support", us: "24/7 WhatsApp", classic: "Slow (Phone)", others: "Non-existent", usIcon: true, classicIcon: 'neutral', othersIcon: 'bad' },
       { feature: "Payment flexibility", us: "Revolut, Neon, Yuh, Zak, Transfer (No commitment)", classic: "Direct debit (12-24 months)", others: "Crypto or unsecured", usIcon: true, classicIcon: 'bad', othersIcon: 'bad' },
-      { feature: "Average annual price", us: "From 37 CHF", classic: "~420 CHF", others: "Unreliable", usIcon: true, classicIcon: 'bad', othersIcon: 'bad' }
+      { feature: "Average annual price", us: "From 88 CHF", classic: "~420 CHF", others: "Unreliable", usIcon: true, classicIcon: 'bad', othersIcon: 'bad' }
     ]
   },
   de: {
@@ -58,7 +58,7 @@ const dict: Record<string, any> = {
       { feature: "Installation", us: "100% Anwendung", classic: "TV-Box & Techniker", others: "Oft komplex", usIcon: true, classicIcon: 'bad', othersIcon: 'bad' },
       { feature: "Kundensupport", us: "24/7 WhatsApp", classic: "Langsam (Telefon)", others: "Nicht existent", usIcon: true, classicIcon: 'neutral', othersIcon: 'bad' },
       { feature: "Zahlungsflexibilität", us: "Revolut, Neon, Yuh, Zak, Überweisung (Ohne Bindung)", classic: "Lastschrift (12-24 Monate)", others: "Kryptos oder unsicher", usIcon: true, classicIcon: 'bad', othersIcon: 'bad' },
-      { feature: "Durchschnittlicher Jahrespreis", us: "Ab 37 CHF", classic: "~420 CHF", others: "Unzuverlässig", usIcon: true, classicIcon: 'bad', othersIcon: 'bad' }
+      { feature: "Durchschnittlicher Jahrespreis", us: "Ab 88 CHF", classic: "~420 CHF", others: "Unzuverlässig", usIcon: true, classicIcon: 'bad', othersIcon: 'bad' }
     ]
   },
   it: {
@@ -78,7 +78,7 @@ const dict: Record<string, any> = {
       { feature: "Installazione", us: "100% Applicazione", classic: "TV Box e Tecnico", others: "Spesso complessa", usIcon: true, classicIcon: 'bad', othersIcon: 'bad' },
       { feature: "Supporto Clienti", us: "24/7 WhatsApp", classic: "Lento (Telefono)", others: "Inesistente", usIcon: true, classicIcon: 'neutral', othersIcon: 'bad' },
       { feature: "Flessibilità di pagamento", us: "Revolut, Neon, Yuh, Zak, Bonifico (Senza vincoli)", classic: "Addebito diretto (12-24 mesi)", others: "Cripto o non sicuro", usIcon: true, classicIcon: 'bad', othersIcon: 'bad' },
-      { feature: "Prezzo medio annuo", us: "Da 37 CHF", classic: "~420 CHF", others: "Inaffidabile", usIcon: true, classicIcon: 'bad', othersIcon: 'bad' }
+      { feature: "Prezzo medio annuo", us: "Da 88 CHF", classic: "~420 CHF", others: "Inaffidabile", usIcon: true, classicIcon: 'bad', othersIcon: 'bad' }
     ]
   }
 };

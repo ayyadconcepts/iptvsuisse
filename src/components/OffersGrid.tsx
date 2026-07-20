@@ -33,9 +33,9 @@ export default function OffersGrid({ dict, lang = 'fr' }: { dict?: any, lang?: s
         'Mises à jour gratuites'
       ],
       savings: {
-        "3-mois": "Économisez 15 CHF",
-        "6-mois": "Économisez 33 CHF",
-        "1-an": "Économisez 71 CHF"
+        "3-mois": "Économisez 3 CHF",
+        "6-mois": "Économisez 9 CHF",
+        "1-an": "Économisez 20 CHF"
       },
       badgeTester: "Pour tester"
     },
@@ -66,9 +66,9 @@ export default function OffersGrid({ dict, lang = 'fr' }: { dict?: any, lang?: s
         'Kostenlose Updates'
       ],
       savings: {
-        "3-mois": "Sparen Sie 15 CHF",
-        "6-mois": "Sparen Sie 33 CHF",
-        "1-an": "Sparen Sie 71 CHF"
+        "3-mois": "Sparen Sie 3 CHF",
+        "6-mois": "Sparen Sie 9 CHF",
+        "1-an": "Sparen Sie 20 CHF"
       },
       badgeTester: "Zum Testen"
     },
@@ -99,9 +99,9 @@ export default function OffersGrid({ dict, lang = 'fr' }: { dict?: any, lang?: s
         'Aggiornamenti gratuiti'
       ],
       savings: {
-        "3-mois": "Risparmia 15 CHF",
-        "6-mois": "Risparmia 33 CHF",
-        "1-an": "Risparmia 71 CHF"
+        "3-mois": "Risparmia 3 CHF",
+        "6-mois": "Risparmia 9 CHF",
+        "1-an": "Risparmia 20 CHF"
       },
       badgeTester: "Per provare"
     },
@@ -132,9 +132,9 @@ export default function OffersGrid({ dict, lang = 'fr' }: { dict?: any, lang?: s
         'Free updates'
       ],
       savings: {
-        "3-mois": "Save 15 CHF",
-        "6-mois": "Save 33 CHF",
-        "1-an": "Save 71 CHF"
+        "3-mois": "Save 3 CHF",
+        "6-mois": "Save 9 CHF",
+        "1-an": "Save 20 CHF"
       },
       badgeTester: "To test"
     }

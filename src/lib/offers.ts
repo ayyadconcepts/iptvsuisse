@@ -50,16 +50,16 @@ export const offers: Offer[] = [
     slug: 'abonnement-iptv-3-mois',
     name: 'Abonnement 3 Mois',
     shortName: '3 Mois',
-    price: 12,
-    priceLabel: '12 CHF',
+    price: 24,
+    priceLabel: '24 CHF',
     duration: '3 mois',
-    savingsNote: 'Économisez 15 CHF',
+    savingsNote: 'Économisez 3 CHF',
     description:
       'Abonnement IPTV de 3 mois au meilleur rapport qualité-prix. Profitez de toutes les chaînes, du sport en direct et de la VOD pendant 3 mois complets.',
     metaTitle:
-      'Abonnement IPTV 3 Mois en Suisse — 12 CHF | IPTV Suisse',
+      'Abonnement IPTV 3 Mois en Suisse — 24 CHF | IPTV Suisse',
     metaDescription:
-      'Abonnement IPTV 3 mois à 12 CHF en Suisse. Économisez 15 CHF. +22 000 chaînes, sport en direct, VOD complète. Paiement par Revolut, Neon, Yuh, Zak ou Virement.',
+      'Abonnement IPTV 3 mois à 24 CHF en Suisse. Économisez 3 CHF. +22 000 chaînes, sport en direct, VOD complète. Paiement par Revolut, Neon, Yuh, Zak ou Virement.',
     features: [
       '+22 000 chaînes HD/4K',
       'Chaînes Suisses & Européennes',
@@ -75,16 +75,16 @@ export const offers: Offer[] = [
     slug: 'abonnement-iptv-6-mois',
     name: 'Abonnement 6 Mois',
     shortName: '6 Mois',
-    price: 21,
-    priceLabel: '21 CHF',
+    price: 45,
+    priceLabel: '45 CHF',
     duration: '6 mois',
-    savingsNote: 'Économisez 33 CHF',
+    savingsNote: 'Économisez 9 CHF',
     description:
       'Notre offre la plus populaire. 6 mois d\'accès illimité à toutes les chaînes TV, sport en direct, films et séries. Le meilleur rapport qualité-prix pour votre divertissement.',
     metaTitle:
-      'Abonnement IPTV 6 Mois en Suisse — 21 CHF ⭐ Populaire | IPTV Suisse',
+      'Abonnement IPTV 6 Mois en Suisse — 45 CHF ⭐ Populaire | IPTV Suisse',
     metaDescription:
-      'Abonnement IPTV 6 mois à 21 CHF en Suisse. Offre la plus populaire. Économisez 33 CHF. Toutes les chaînes et la VOD. Paiement par Revolut, Neon, Yuh, Zak ou Virement.',
+      'Abonnement IPTV 6 mois à 45 CHF en Suisse. Offre la plus populaire. Économisez 9 CHF. Toutes les chaînes et la VOD. Paiement par Revolut, Neon, Yuh, Zak ou Virement.',
     features: [
       '+22 000 chaînes HD/4K',
       'Chaînes Suisses & Européennes',
@@ -100,18 +100,18 @@ export const offers: Offer[] = [
     slug: 'abonnement-iptv-1-an',
     name: 'Abonnement 1 An',
     shortName: '1 An',
-    price: 37,
-    priceLabel: '37 CHF',
+    price: 88,
+    priceLabel: '88 CHF',
     duration: '12 mois',
     badge: 'Meilleur prix',
     badgeColor: 'rouge',
-    savingsNote: 'Économisez 71 CHF',
+    savingsNote: 'Économisez 20 CHF',
     description:
       'L\'offre annuelle au prix le plus bas par mois. 12 mois d\'accès complet à tout le catalogue IPTV avec les plus grosses économies.',
     metaTitle:
-      'Abonnement IPTV 1 An en Suisse — 37 CHF 🔥 Meilleur Prix | IPTV Suisse',
+      'Abonnement IPTV 1 An en Suisse — 88 CHF 🔥 Meilleur Prix | IPTV Suisse',
     metaDescription:
-      'Abonnement IPTV 1 an à 37 CHF en Suisse. Meilleur prix garanti. Économisez 71 CHF. Toutes les chaînes, sport, VOD. Paiement par Revolut, Neon, Yuh, Zak ou Virement.',
+      'Abonnement IPTV 1 an à 88 CHF en Suisse. Meilleur prix garanti. Économisez 20 CHF. Toutes les chaînes, sport, VOD. Paiement par Revolut, Neon, Yuh, Zak ou Virement.',
     features: [
       '+22 000 chaînes HD/4K',
       'Chaînes Suisses & Européennes',

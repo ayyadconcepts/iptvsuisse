@@ -82,7 +82,7 @@ export function generateLocalBusinessJsonLd(
         name: 'Switzerland',
       },
     },
-    priceRange: '9 CHF - 37 CHF',
+    priceRange: '9 CHF - 88 CHF',
     paymentAccepted: 'Revolut, Neon, Yuh, Zak, Virement Bancaire',
     currenciesAccepted: 'CHF',
   };
