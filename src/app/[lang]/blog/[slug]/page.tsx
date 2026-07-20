@@ -39,9 +39,9 @@ export async function generateMetadata({
 export default async function BlogArticlePage({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ slug: string; lang: string }>;
 }) {
-  const { slug } = await params;
+  const { slug, lang } = await params;
   const article = getArticleBySlug(slug);
   if (!article) notFound();
 
@@ -172,12 +172,12 @@ export default async function BlogArticlePage({
                   />
 
                   {/* Insert CTA after the 3rd section */}
-                  {idx === 2 && <BlogCTA />}
+                  {idx === 2 && <BlogCTA lang={lang} />}
                 </section>
               ))}
 
               {/* Final CTA */}
-              <BlogCTA />
+              <BlogCTA lang={lang} />
 
               {/* FAQ */}
               <div className="mt-16">

@@ -22,7 +22,7 @@ export interface Article {
   slug: string;
   originalSlug: string;
   title: string;
-  language: 'fr' | 'en' | 'it' | 'tr';
+  language: 'fr' | 'en' | 'it' | 'de';
   description: string;
   content: string; // HTML content
   date: string;

@@ -1,7 +1,7 @@
 import { getWhatsAppUrl } from '@/lib/whatsapp';
 import Link from 'next/link';
 
-export default function BlogCTA() {
+export default function BlogCTA({ lang }: { lang: string }) {
   return (
     <aside className="my-12 relative overflow-hidden rounded-2xl bg-gradient-to-r from-vert/10 to-transparent border-l-4 border-vert">
       {/* Subtle background glow */}

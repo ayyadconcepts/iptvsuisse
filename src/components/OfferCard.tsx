@@ -3,7 +3,7 @@ import type { Offer } from '@/lib/offers';
 import { getWhatsAppUrl } from '@/lib/whatsapp';
 import WhatsAppCTA from './WhatsAppCTA';
 
-export default function OfferCard({ offer }: { offer: Offer }) {
+export default function OfferCard({ offer, lang = 'fr' }: { offer: Offer; lang?: string }) {
   const isPremium = offer.popular; // We use popular for the elevated middle card
 
   return (
