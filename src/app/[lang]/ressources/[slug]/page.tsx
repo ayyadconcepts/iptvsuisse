@@ -117,8 +117,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ lang: 
 
         <div className="flex flex-col lg:flex-row gap-12 lg:gap-16">
           
-          {/* Sidebar TOC (Fixed on Desktop) */}
-          <aside className="lg:w-1/4 order-2 lg:order-1">
+          {/* Sidebar TOC */}
+          <aside className="lg:w-1/4">
             <div className="sticky top-28 bg-gray-50 p-6 rounded-2xl border border-gray-200 shadow-sm">
               <h3 className="font-bold text-gray-900 uppercase tracking-wider text-xs mb-5">{t.toc}</h3>
               <ul className="space-y-3 border-l-2 border-gray-200 pl-4">
@@ -142,7 +142,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ lang: 
           </aside>
 
           {/* Main Content */}
-          <article className="lg:w-3/4 order-1 lg:order-2">
+          <article className="lg:w-3/4">
             <header className="mb-12">
               <div className="flex items-center gap-3 text-sm text-gray-500 mb-6">
                 <span className="inline-flex items-center rounded-full bg-blue-100 px-3 py-1 font-bold text-blue-800 uppercase tracking-wider text-xs">

@@ -143,15 +143,15 @@ export default function LandingTemplate({ config, dict }: { config: LandingPageC
       <section className="w-full flex flex-col md:flex-row">
         {/* Left Side */}
         <div className="w-full md:w-1/2 bg-[#0a1128] text-white p-8 md:p-16 lg:p-24 flex flex-col justify-center relative overflow-hidden min-h-[400px]">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight max-w-md">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight max-w-md pr-16 md:pr-0 mt-4 md:mt-0">
             {config.heroTitle}
           </h1>
           <p className="text-xl text-blue-100 mb-8 max-w-md leading-relaxed">
             {config.heroSubtitle}
           </p>
-          <div className="absolute right-8 top-16 md:right-16 md:top-24 bg-[var(--color-accent)] rounded-full h-24 w-24 flex items-center justify-center transform rotate-12 shadow-lg z-10">
-            <span className="text-white font-bold text-center leading-tight">
-              {dict?.hero?.priceLabel || "Dès"}<br /><span className="text-2xl">{dict?.hero?.price || "9 CHF"}</span>
+          <div className="absolute right-4 top-4 md:right-16 md:top-24 bg-[var(--color-accent)] rounded-full h-20 w-20 md:h-24 md:w-24 flex items-center justify-center transform rotate-12 shadow-lg z-10">
+            <span className="text-white font-bold text-center leading-tight text-sm md:text-base">
+              {dict?.hero?.priceLabel || "Dès"}<br /><span className="text-xl md:text-2xl">{dict?.hero?.price || "9 CHF"}</span>
             </span>
           </div>
           <div className="relative z-10">
@@ -255,8 +255,9 @@ export default function LandingTemplate({ config, dict }: { config: LandingPageC
       </section>
 
       {/* 6. Test Banner */}
-      <section className="mx-auto max-w-7xl px-4 py-16">
-        <div className="w-full rounded-2xl bg-gradient-to-r from-red-600 to-red-800 p-6 md:py-8 md:px-12 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+      <section className="mx-auto max-w-7xl px-4 pt-2 pb-16 md:pb-24">
+        <div className="w-full rounded-2xl bg-[#0044cc] bg-gradient-to-r from-[#0055ff] to-[#0044cc] p-6 md:py-8 md:px-12 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl relative overflow-hidden">
+          <div className="absolute right-0 top-0 w-1/2 h-full bg-white/10 skew-x-12 transform translate-x-1/4"></div>
           <div className="z-10">
             <h3 className="text-white text-xl md:text-2xl font-bold mb-1">
               {dict?.testBanner?.title || t.testBannerTitle}

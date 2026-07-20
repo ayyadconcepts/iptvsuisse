@@ -76,7 +76,7 @@ export default async function RessourcesIndex({ params }: { params: Promise<{ la
                     )}
                   </span>
                 </div>
-                <h2 className="text-2xl font-bold text-gray-900 mb-3 line-clamp-2">
+                <h2 className="text-2xl font-bold text-gray-900 mb-3">
                   {article.title}
                 </h2>
                 <p className="text-gray-600 line-clamp-3 mb-6 flex-1">

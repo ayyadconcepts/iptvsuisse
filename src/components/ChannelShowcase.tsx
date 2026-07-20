@@ -170,7 +170,7 @@ export default function ChannelShowcase({ lang = 'fr' }: { lang?: string }) {
           </div>
 
           {/* Card 4: VOD — Gradient red/dark cinematic card */}
-          <div className="relative bg-gradient-to-br from-red-600 via-red-800 to-red-950 rounded-2xl p-8 sm:p-10 overflow-hidden group cursor-default transition-all hover:shadow-xl hover:shadow-red-600/20 min-h-[340px]">
+          <div className="relative bg-red-800 bg-gradient-to-br from-red-600 via-red-800 to-red-950 rounded-2xl p-8 sm:p-10 overflow-hidden group cursor-default transition-all hover:shadow-xl hover:shadow-red-600/20 min-h-[340px]">
             {/* Cinematic glow elements */}
             <div className="absolute top-10 right-10 w-40 h-40 bg-white/10 rounded-full blur-3xl group-hover:bg-white/15 transition-colors"></div>
             <div className="absolute bottom-0 left-10 w-32 h-24 bg-orange-500/20 rounded-full blur-2xl"></div>

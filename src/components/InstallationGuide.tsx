@@ -259,8 +259,9 @@ export default function InstallationGuide({ lang = 'fr' }: { lang?: string }) {
             {tabs.map((tab) => (
               <button
                 key={tab.key}
+                type="button"
                 onClick={() => setActiveTab(tab.key)}
-                className={`flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold transition-all border-b-2 -mb-px whitespace-nowrap shrink-0 sm:flex-none ${
+                className={`flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold transition-all border-b-2 -mb-px whitespace-nowrap shrink-0 sm:flex-none cursor-pointer relative z-10 ${
                   activeTab === tab.key
                     ? 'border-[var(--color-primary)] text-[var(--color-primary)]'
                     : 'border-transparent text-gray-500 hover:text-gray-800 hover:border-gray-300'
@@ -298,7 +299,7 @@ export default function InstallationGuide({ lang = 'fr' }: { lang?: string }) {
           </div>
 
           {/* WhatsApp help banner */}
-          <div className="mt-8 w-full rounded-2xl bg-gradient-to-r from-[#0055ff] to-[#0044cc] p-6 md:py-8 md:px-12 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl relative overflow-hidden">
+          <div className="mt-8 w-full rounded-2xl bg-[#0044cc] bg-gradient-to-r from-[#0055ff] to-[#0044cc] p-6 md:py-8 md:px-12 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl relative overflow-hidden">
             <div className="absolute right-0 top-0 w-1/2 h-full bg-white/10 skew-x-12 transform translate-x-1/4"></div>
             <div className="z-10 text-left">
               <h3 className="text-white text-xl md:text-2xl font-bold mb-1">
