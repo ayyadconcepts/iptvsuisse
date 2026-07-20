@@ -6,6 +6,7 @@ interface WhatsAppCTAProps {
   label?: string;
   className?: string;
   size?: 'sm' | 'md' | 'lg';
+  lang?: string;
 }
 
 export default function WhatsAppCTA({
@@ -14,6 +15,7 @@ export default function WhatsAppCTA({
   label = 'Commander sur WhatsApp',
   className = '',
   size = 'md',
+  lang = 'fr',
 }: WhatsAppCTAProps) {
   const sizeClasses = {
     sm: 'px-4 py-2 text-sm',
