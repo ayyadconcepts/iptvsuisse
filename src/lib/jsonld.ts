@@ -28,6 +28,7 @@ export function generateProductJsonLd(offer: Offer) {
     '@type': 'Product',
     name: offer.name,
     description: offer.description,
+    image: 'https://getiptv.ch/iptv-suisse-premium.jpg',
     brand: {
       '@type': 'Brand',
       name: 'IPTV Suisse',
@@ -37,9 +38,42 @@ export function generateProductJsonLd(offer: Offer) {
       price: offer.price,
       priceCurrency: 'CHF',
       availability: 'https://schema.org/InStock',
+      url: 'https://getiptv.ch',
       seller: {
         '@type': 'Organization',
         name: 'IPTV Suisse',
+      },
+      shippingDetails: {
+        '@type': 'OfferShippingDetails',
+        shippingRate: {
+          '@type': 'MonetaryAmount',
+          value: 0,
+          currency: 'CHF',
+        },
+        shippingDestination: {
+          '@type': 'DefinedRegion',
+          addressCountry: 'CH',
+        },
+        deliveryTime: {
+          '@type': 'ShippingDeliveryTime',
+          handlingTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 0,
+            maxValue: 0,
+            unitCode: 'd',
+          },
+          transitTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 0,
+            maxValue: 0,
+            unitCode: 'd',
+          },
+        },
+      },
+      hasMerchantReturnPolicy: {
+        '@type': 'MerchantReturnPolicy',
+        applicableCountry: 'CH',
+        returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
       },
     },
     aggregateRating: {
