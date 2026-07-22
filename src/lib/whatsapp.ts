@@ -1,5 +1,5 @@
 const WHATSAPP_NUMBER =
-  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '41784637194';
+  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '212664250025';
 
 export function getWhatsAppUrl(offerName: string, price: string, lang: string = 'fr'): string {
   // Translate known French offer names to avoid mixed-language messages
