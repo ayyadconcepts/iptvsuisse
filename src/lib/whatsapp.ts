@@ -1,5 +1,5 @@
-const WHATSAPP_NUMBER =
-  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '212664250025';
+const WHATSAPP_USERNAME =
+  process.env.NEXT_PUBLIC_WHATSAPP_USERNAME || 'GETIPTVCH';
 
 export function getWhatsAppUrl(offerName: string, price: string, lang: string = 'fr'): string {
   // Translate known French offer names to avoid mixed-language messages
@@ -22,7 +22,7 @@ export function getWhatsAppUrl(offerName: string, price: string, lang: string = 
     en: `Hello, I would like to order the ${translatedOfferName} (${price}) subscription. Thank you.`
   };
   const message = loc[lang as keyof typeof loc] || loc.fr;
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${WHATSAPP_USERNAME}?text=${encodeURIComponent(message)}`;
 }
 
 export function getWhatsAppContactUrl(lang: string = 'fr'): string {
@@ -33,5 +33,5 @@ export function getWhatsAppContactUrl(lang: string = 'fr'): string {
     en: `Hello, I would like to know more about your IPTV subscriptions. Thank you.`
   };
   const message = loc[lang as keyof typeof loc] || loc.fr;
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${WHATSAPP_USERNAME}?text=${encodeURIComponent(message)}`;
 }
